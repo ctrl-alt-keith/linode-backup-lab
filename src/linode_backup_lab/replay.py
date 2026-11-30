@@ -33,6 +33,7 @@ SENSITIVE_NORMALIZED_FIELDS = frozenset(
 RAW_PROVIDER_FIELDS = frozenset(
     {
         "id",
+        "linode_id",
         "label",
         "status",
         "type",
