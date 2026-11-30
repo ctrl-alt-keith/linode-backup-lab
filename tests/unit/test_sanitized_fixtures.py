@@ -400,6 +400,17 @@ class SanitizedFixtureTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "contains raw provider fields: status, type"):
                 load_sanitized_inspect_fixture(fixture_path)
 
+    def test_replay_fixture_loader_rejects_target_linode_id(self) -> None:
+        with TemporaryDirectory() as tmpdir:
+            fixture_path = Path(tmpdir) / "raw-target-id.json"
+            fixture_path.write_text(
+                json.dumps([{"backup_id": "SANITIZED_BACKUP_ID", "linode_id": 12345}]),
+                encoding="utf-8",
+            )
+
+            with self.assertRaisesRegex(ValueError, "contains raw provider fields: linode_id"):
+                load_sanitized_inspect_fixture(fixture_path)
+
     def test_replay_fixture_loader_rejects_nested_raw_provider_material(self) -> None:
         with TemporaryDirectory() as tmpdir:
             raw_field_path = Path(tmpdir) / "nested-raw-provider-field.json"
